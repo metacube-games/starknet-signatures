@@ -1,18 +1,18 @@
-FROM node:latest AS build
+FROM node:24 AS build
 
 WORKDIR /app
 
-COPY package.json ./
+COPY package.json package-lock.json ./
 
-RUN npm install
+RUN npm ci
 
 COPY . .
 
 RUN npm run build
 
-FROM node:alpine AS serve
+FROM node:24-alpine AS serve
 
-RUN npm install -g serve
+RUN npm install -g serve@14
 
 COPY --from=build /app/dist /app/dist
 
